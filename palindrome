@@ -1,0 +1,70 @@
+class Solution(object):
+
+    def ft_recursion(self, lst,s):
+        longs_cut = []
+        best = {}
+
+        def rec_sion(r_current,count):
+
+            if r_current == len(s) - 1:
+                longs_cut.append(count)
+                return
+
+            if r_current in best and best[r_current] <= count:
+                return
+
+            best[r_current] = count
+
+            for i in range(len(lst)):
+                left_current,right_current = lst[i]
+
+                if left_current == r_current + 1:
+                    rec_sion(lst[i][1],count+1)
+
+        rec_sion(-1,0)
+
+        return longs_cut
+
+
+    def minCut(self, s):
+        left = 0
+        right = left+1
+        lst =[]
+        for i in range(len(s)):
+            lst.append([i, i])
+        count = 0
+        n = 0
+        check = False
+        d = 0
+        while True:
+            if right > len(s)-1:
+                left += 1
+                right = left + 1
+                if left >= len(s)-1:
+                    break
+            if s[left] == s[right]:
+                l = left
+                r = right
+                n = right - left
+                n = (n //2)+1
+                for _ in range(n):
+                    r-=1
+                    l +=1
+                    if s[r] == s[l] and l >= r:
+                        lst.append([left,right])
+                        break
+                    if s[r] != s[l]:
+                        break
+
+            right += 1
+        res = self.ft_recursion(lst,s)
+        return min(res) - 1
+
+def main():
+    s = Solution()
+    res = s.minCut(aab)
+    print(res)
+
+main()
+
+                
