@@ -1,0 +1,46 @@
+def package_dependency_resolver(packages: dict[str, list[str]]) -> list[str]:
+    n = 0
+    visited = []
+    # new = packages.copy()
+    for key, value in packages.items():
+        visited.append(key)
+    ref = []
+    i = 0
+    while i < len(packages):
+        print("i")
+    
+        if n == 0:
+            n +=1
+            i +=1
+            key, value = list(packages.items())[0]
+            ref.insert(0,key)
+            next_value = packages[key]
+            visited.remove(key)
+            if next_value[0]:
+                print("it here")
+                ref.insert(0,next_value[0])
+            # print("it choose for the first time",key, value,next_value)
+            continue
+        # print("for the debuging",next_value[0])
+        if not next_value[0]:
+            key, value = list(packages.items())[i]
+            next_value[0] = key
+        next_value = packages[next_value[0]]
+        if next_value == []:
+            return ref 
+        ref.insert(0,next_value[0])
+     
+        i+=1
+    return []
+
+def main():
+    # {"A": [], "B": [], "C": []}
+    res = package_dependency_resolver({"A": []})
+    # res = package_dependency_resolver({"A": ["B"], "B": ["driver"], "driver": []})
+    print(res)
+    # ["driver", "database", "app"]
+
+main()
+
+
+
